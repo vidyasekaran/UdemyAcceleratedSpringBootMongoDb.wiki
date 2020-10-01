@@ -82,4 +82,47 @@ D:\angular_springboot>ng new springboot-mongo-crud --style=scss --routing --skip
 6. on click of  dashboard the Dashboard component is now loaded.
 
 
+Create a Service
+-----------------
+D:\angular_springboot\springboot-mongo-crud>ng g service Legosets
 
+Create a model to store details fetched from database table
+------------------------------
+D:\angular_springboot\springboot-mongo-crud>ng g class Lego  (Lego the name of my class)
+
+Create a component
+--------------------
+D:\angular_springboot\springboot-mongo-crud>ng g component LegoSets
+
+
+in app.component.html add the route 
+
+<li class="nav-item">
+                <a class="nav-link" routerLink="legos">LegoSets</a>
+            </li>
+define service to invoke lego spring boot rest endpoint from LegosetsService
+
+ getAllLegos() : Observable<Lego[]>{
+    return this.httpClient.get<Lego[]>("http://localhost:8082/legostore/api/all");
+  }
+
+Import and execute LegosetsService from LegoSetsComponent
+
+ ngOnInit(): void {
+    this.LegosetsService.getAllLegos().subscribe(
+
+      (response : Lego[]) => {
+        this.legos = response;
+      }
+    );
+  }
+
+In lego-sets.component.html display
+
+<tbody>
+
+                <tr *ngFor="let lego of legos">
+                    <td>{{lego.Id}}</td>
+                    <td>{{lego.Name}}</td>
+                </tr>
+            </tbody>
